@@ -4,39 +4,38 @@ library(httpuv)
 library(Rook)
 
 
-parse.query.string = function(str){
-  str = gsub("^\\?", "", str)
-  data = read.table(text=gsub("&", "\n", str), sep="=", stringsAsFactors = FALSE)
-  out = decodeURI(data[,2])
-  names(out) = data[,1]
-  as.list(out)
-}
+parse.query.string <- function(str){
+              str <- gsub("^\\?", "", str)
+              data <- read.table(text=gsub("&", "\n", str), 
+                                 sep="=", 
+                                 stringsAsFactors = FALSE)
+              out <- decodeURI(data[,2])
+              names(out) <- data[,1]
+              as.list(out)
+              }
 
-generate.operations = function(name, date){
-  stopifnot(is(date, "Date"), length(date) == 1,
-            is.character(name), length(name) == 1)
+generate.operations <- function(name, date){
+                  stopifnot(is(date, "Date"), length(date) == 1,
+                  is.character(name), length(name) == 1)
+                  if(name == "acoes"){
+                    tickers = c("PETR4", "VALE3", "CMIG3", "ITUB4")
+                    set.seed(as.numeric(date))
+                  } else if(name == "juros"){
+                    tickers <- c("LTN 2021", "LFT 2021", "NTN-B 2025", "NTN-B 2050")
+                    set.seed(as.numeric(date)+123456)
+                  } else {
+                    stop("carteira invalida")
+                  }
 
-  if(name == "acoes"){
-    tickers = c("PETR4", "VALE3", "CMIG3", "ITUB4")
-    set.seed(as.numeric(date))
-  } else if(name == "juros"){
-    tickers = c("LTN 2021", "LFT 2021", "NTN-B 2025", "NTN-B 2050")
-    set.seed(as.numeric(date)+123456)
-  } else {
-    stop("carteira invalida")
-  }
-
-
-  df = data.frame(
-    id = 1:4,
-    data = date,
-    ticker = tickers,
-    movimento = sample(c("compra", "venda"), 4, T),
-    quantidade = sample((1:100)*100, 4, T),
-    stringsAsFactors = FALSE
-  )
-
-  return(df)
+                  df <- data.frame(
+                                    id = 1:4,
+                                    data = date,
+                                    ticker = tickers,
+                                    movimento = sample(c("compra", "venda"), 4, T),
+                                    quantidade = sample((1:100)*100, 4, T),
+                                    stringsAsFactors = FALSE
+                                    )
+                  df
 }
 
 app <- list(

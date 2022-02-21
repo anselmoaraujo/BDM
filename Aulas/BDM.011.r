@@ -4,8 +4,8 @@
 #
 #######################################################################
 
-# Tipos de dados
-# Numeros
+# Tipos de Dados
+# Numericos
 x <- 1
 y <- 1.5
 
@@ -18,7 +18,7 @@ str(y)
 
 (x+y) == (11 * x)
 
-# Textos
+# Strings
 s <- c("ola", "mundo")
 paste(s, collapse = ", ")
 

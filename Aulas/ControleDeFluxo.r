@@ -27,7 +27,7 @@ carregar.dados <- function(dt){
   # carga de dados
   # (...)
   # fim da carga de dados
-  msg = format(dt, "Dados carregados com sucesso para %d/%m/%Y!")
+  msg <- format(dt, "Dados carregados com sucesso para %d/%m/%Y!")
   print(msg)
 }
 

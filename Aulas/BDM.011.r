@@ -16,7 +16,7 @@ str(x)
 y <- c(50, 60, 70, 80, 90, 100)
 str(y)
 
-(x+y) == (11 * x)
+(x + y) == (11 * x)
 
 # Strings
 s <- c("ola", "mundo")

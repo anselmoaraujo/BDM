@@ -57,7 +57,7 @@ OBS: Dentro de colchetes, não é necessário.
 
 Ex: `\(`
 
-#### Alguns outros significados especiais:
+### Alguns outros significados especiais
 
 - `\t`: tabulação
 - `\n`: quebra de linha
